@@ -1,0 +1,12 @@
+Description:           Daily Index of EDGAR Dissemination Feed by Form Type
+Last Data Received:    Dec 4, 2026
+ 
+Form Type   Company Name                                                  CIK
+      Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+1-A              EXAMPLE OFFERING CO, LLC                                     944130      20261204    edgar/data/944130/0000944130-26-000031.txt
+D                Example Ventures Fund VI, L.P.                                9999900     20261204    edgar/data/9999900/0009999900-26-000002.txt
+D                Example Ventures Fund VI QP, L.P.                             9999902     20261204    edgar/data/9999902/0009999900-26-000002.txt
+D                Fund  With  Spaces 2                                          9999903     20261204    edgar/data/9999903/0009999903-26-000001.txt
+D/A              Example Ventures Fund VI-A, L.P.                              9999901     20261204    edgar/data/9999901/0009999901-26-000003.txt
+DEF 14A          Some Listed Co                                                12345       20261204    edgar/data/12345/0000012345-26-000009.txt

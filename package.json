@@ -1,0 +1,17 @@
+{
+  "name": "vc-fund-form-d",
+  "version": "1.0.0",
+  "description": "SEC Form D filings by issuers that self-declare as venture capital funds, 2008–today, updated daily.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "update": "node scripts/update.js",
+    "backfill": "node scripts/backfill-datasets.js",
+    "rebuild": "node scripts/backfill-datasets.js --first 2008q1 --fresh && node scripts/update.js --force --no-reconcile",
+    "export": "node scripts/export-csv.js"
+  },
+  "repository": { "type": "git", "url": "https://github.com/foresmedia/vc-fund-form-d.git" },
+  "homepage": "https://fundingdata.com/filings"
+}

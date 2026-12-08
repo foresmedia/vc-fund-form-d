@@ -1,0 +1,16 @@
+The data in the data/ directory of this repository is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+  https://creativecommons.org/licenses/by/4.0/
+  Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: FundingData (fundingdata.com)
+
+Copyright (c) 2026 Fores Media Limited
+
+The source records are filings on SEC EDGAR (https://www.sec.gov/edgar),
+which are public information in the public domain: anyone can read them on
+EDGAR, and copy and redistribute them without the SEC's permission. This
+license applies to the compilation in this repository: the selection of
+filings, the cleaned fields and the derived flags. It does not restrict
+anyone's use of the original SEC filings.

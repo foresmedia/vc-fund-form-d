@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "VC fund Form D filings"
+abstract: >-
+  SEC Form D and Form D/A filings whose issuer states the investment fund type
+  "Venture Capital Fund", one row per filing, read from SEC EDGAR (quarterly Form D
+  data sets from 2008 and the EDGAR daily indexes), updated daily.
+authors:
+  - name: "Fores Media Limited"
+date-released: 2026-12-08
+repository-code: "https://github.com/foresmedia/vc-fund-form-d"
+url: "https://fundingdata.com/filings"
+license: CC-BY-4.0
+keywords:
+  - SEC
+  - EDGAR
+  - Form D
+  - venture capital
+  - private funds
+preferred-citation:
+  type: data
+  title: "FundingData: VC fund Form D filings"
+  authors:
+    - name: "Fores Media Limited"
+  date-released: 2026-12-08
+  repository-code: "https://github.com/foresmedia/vc-fund-form-d"
+  url: "https://fundingdata.com/filings"
+  license: CC-BY-4.0

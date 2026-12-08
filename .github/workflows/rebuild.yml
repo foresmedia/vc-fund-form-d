@@ -1,0 +1,94 @@
+name: rebuild
+
+# A full rebuild of data/ and state/: every quarterly SEC Form D data set in the range, then every EDGAR daily index
+# after the newest one. Started by hand; takes about an hour.
+on:
+  workflow_dispatch:
+    inputs:
+      first_quarter:
+        description: 'First quarterly data set (the SEC publishes them from 2008q1)'
+        required: true
+        default: '2008q1'
+      last_quarter:
+        description: 'Last quarterly data set, or "latest"'
+        required: true
+        default: 'latest'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test test/*.test.js
+
+      - name: Check the SEC User-Agent
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}
+        run: |
+          if [ "$GITHUB_REPOSITORY" != "foresmedia/vc-fund-form-d" ] && [ -z "$SEC_UA" ]; then
+            echo "::error::Set the repository variable SEC_UA to your own name and contact address. The SEC requires a User-Agent that identifies who sends the requests; the default one names FundingData."
+            exit 1
+          fi
+
+      - name: Load the quarterly data sets
+        id: datasets
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}
+          FIRST: ${{ github.event.inputs.first_quarter }}
+          LAST: ${{ github.event.inputs.last_quarter }}
+        run: node scripts/backfill-datasets.js --first "$FIRST" --last "$LAST" --fresh
+
+      - name: Read the EDGAR daily indexes after the newest data set
+        id: fetch
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}
+        run: node scripts/update.js --force --no-reconcile
+
+      - name: Size
+        if: always()
+        run: |
+          du -sh data
+          du -sh data/*/
+
+      - name: Commit
+        id: commit
+        if: always() && steps.datasets.outcome == 'success'
+        run: |
+          git add data state README.md
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data: rebuild $(date -u +%F)" -m "$(git diff --cached --stat | tail -1)"
+          git pull --rebase -q
+          git push
+
+      # Every row in one gzipped CSV, attached to the release "latest" (replaced each time; not committed to git).
+      - name: Refresh the one-file download
+        if: always() && steps.commit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/export-csv.js "$RUNNER_TEMP/vc-fund-form-d.csv.gz"
+          # created on this run's commit when missing (also after the release and its tag were deleted)
+          if ! gh release view latest > /dev/null 2>&1; then
+            gh release create latest --target "$GITHUB_SHA" --title "latest" --latest \
+              --notes "vc-fund-form-d.csv.gz: every row of data/ in one gzipped CSV, the same columns as the monthly CSVs. Replaced by each run of the update and rebuild workflows."
+          fi
+          gh release upload latest "$RUNNER_TEMP/vc-fund-form-d.csv.gz" --clobber

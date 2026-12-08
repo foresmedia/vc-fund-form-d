@@ -1,0 +1,80 @@
+name: update
+
+on:
+  schedule:
+    - cron: '17 6 * * *'    # EDGAR publishes each business day's form index at about 10 pm US Eastern
+    - cron: '17 14 * * *'   # a second pass for an index EDGAR publishes late
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Optional: re-read every EDGAR daily index from this date (YYYY-MM-DD), including days already read'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60   # a normal run takes a few minutes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test test/*.test.js
+
+      # The default User-Agent names FundingData; a copy of this repository has to send its own.
+      - name: Check the SEC User-Agent
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}
+        run: |
+          if [ "$GITHUB_REPOSITORY" != "foresmedia/vc-fund-form-d" ] && [ -z "$SEC_UA" ]; then
+            echo "::error::Set the repository variable SEC_UA to your own name and contact address, e.g. 'Example Research admin@example.com'. The SEC requires a User-Agent that identifies who sends the requests; the default one names FundingData."
+            exit 1
+          fi
+
+      - name: Read new EDGAR filings
+        id: fetch
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}   # optional here; the code's default is FundingData's company User-Agent
+          FROM: ${{ github.event.inputs.from }}
+        run: |
+          if [ -n "$FROM" ]; then node scripts/update.js --from "$FROM" --force; else node scripts/update.js; fi
+
+      # Runs after a partial failure too, so what was read is kept; the job still shows the failure.
+      - name: Commit changed data
+        id: commit
+        if: always() && steps.fetch.outcome != 'skipped'
+        run: |
+          git add data state README.md
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data: $(date -u +%F)" -m "$(git diff --cached --stat | tail -1)"
+          git pull --rebase -q
+          git push
+
+      # Every row in one gzipped CSV, attached to the release "latest" (replaced each time; not committed to git).
+      - name: Refresh the one-file download
+        if: always() && steps.commit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/export-csv.js "$RUNNER_TEMP/vc-fund-form-d.csv.gz"
+          # created on this run's commit when missing (also after the release and its tag were deleted)
+          if ! gh release view latest > /dev/null 2>&1; then
+            gh release create latest --target "$GITHUB_SHA" --title "latest" --latest \
+              --notes "vc-fund-form-d.csv.gz: every row of data/ in one gzipped CSV, the same columns as the monthly CSVs. Replaced by each run of the update and rebuild workflows."
+          fi
+          gh release upload latest "$RUNNER_TEMP/vc-fund-form-d.csv.gz" --clobber

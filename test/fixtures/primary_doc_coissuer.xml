@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<!-- Test fixture: EDGAR filing 0002148024-26-000001 (primary_doc.xml, a filing with a co-issuer). Related persons, signers and phone numbers are replaced by placeholders. Added to exercise the parser: the xmlns attribute, the CDATA section, the self-closing previousAccessionNumber and street2, and this comment, which holds <testOrLive>TEST</testOrLive> (a parser that read comments would drop the filing). -->
+<edgarSubmission xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+    <schemaVersion>X0708</schemaVersion>
+
+    <submissionType>D</submissionType>
+
+    <testOrLive>LIVE</testOrLive>
+
+    <primaryIssuer>
+        <cik>0002148024</cik>
+        <entityName>Friends of Erebor (C1), a series of Roll Up Vehicles, LP</entityName>
+        <issuerAddress>
+            <street1>2006 196th St SW</street1>
+            <street2>Suite 114</street2>
+            <city>Lynnwood</city>
+            <stateOrCountry>WA</stateOrCountry>
+            <stateOrCountryDescription>WASHINGTON</stateOrCountryDescription>
+            <zipCode>98036</zipCode>
+        </issuerAddress>
+        <issuerPhoneNumber>(000) 000-0000</issuerPhoneNumber>
+        <jurisdictionOfInc>DELAWARE</jurisdictionOfInc>
+        <issuerPreviousNameList>
+            <value>None</value>
+        </issuerPreviousNameList>
+        <edgarPreviousNameList>
+            <value>None</value>
+        </edgarPreviousNameList>
+        <entityType>Limited Partnership</entityType>
+        <yearOfInc>
+            <withinFiveYears>true</withinFiveYears>
+            <value>2026</value>
+        </yearOfInc>
+    </primaryIssuer>
+
+    <issuerList>
+        <issuer>
+            <cik>0002147655</cik>
+            <entityName>Friends of Erebor (C2), a series of Roll Up Vehicles, LP</entityName>
+            <issuerAddress>
+                <street1>2006 196th St SW</street1>
+                <street2/>
+                <city>Lynnwood</city>
+                <stateOrCountry>WA</stateOrCountry>
+                <stateOrCountryDescription>WASHINGTON</stateOrCountryDescription>
+                <zipCode>98036</zipCode>
+            </issuerAddress>
+            <issuerPhoneNumber>(000) 000-0000</issuerPhoneNumber>
+            <jurisdictionOfInc>DELAWARE</jurisdictionOfInc>
+            <issuerPreviousNameList>
+                <value>None</value>
+            </issuerPreviousNameList>
+            <edgarPreviousNameList>
+                <value>None</value>
+            </edgarPreviousNameList>
+            <entityType>Limited Partnership</entityType>
+            <yearOfInc>
+                <withinFiveYears>true</withinFiveYears>
+                <value>2026</value>
+            </yearOfInc>
+        </issuer>
+    </issuerList>
+
+    <relatedPersonsList>
+        <relatedPersonInfo>
+            <relatedPersonName>
+                <firstName>Jane</firstName>
+                <lastName>Placeholderperson</lastName>
+            </relatedPersonName>
+            <relatedPersonAddress>
+                <street1>2 Private Road</street1>
+                <street2>Unit 0</street2>
+                <city>Hometown</city>
+                <stateOrCountry>DE</stateOrCountry>
+                <stateOrCountryDescription>DELAWARE</stateOrCountryDescription>
+                <zipCode>00000</zipCode>
+            </relatedPersonAddress>
+            <relatedPersonRelationshipList>
+                <relationship>Director</relationship>
+            </relatedPersonRelationshipList>
+            <relationshipClarification>General partner of the Issuers</relationshipClarification>
+        </relatedPersonInfo>
+        <relatedPersonInfo>
+            <relatedPersonName>
+                <firstName>Jane</firstName>
+                <lastName>Placeholderperson</lastName>
+            </relatedPersonName>
+            <relatedPersonAddress>
+                <street1>2 Private Road</street1>
+                <street2>Unit 0</street2>
+                <city>Hometown</city>
+                <stateOrCountry>WA</stateOrCountry>
+                <stateOrCountryDescription>WASHINGTON</stateOrCountryDescription>
+                <zipCode>00000</zipCode>
+            </relatedPersonAddress>
+            <relatedPersonRelationshipList>
+                <relationship>Director</relationship>
+            </relatedPersonRelationshipList>
+            <relationshipClarification>Agent of the general partner of the Issuers</relationshipClarification>
+        </relatedPersonInfo>
+    </relatedPersonsList>
+
+    <offeringData>
+        <industryGroup>
+            <industryGroupType>Pooled Investment Fund</industryGroupType>
+            <investmentFundInfo>
+                <investmentFundType>Venture Capital Fund</investmentFundType>
+                <is40Act>false</is40Act>
+            </investmentFundInfo>
+        </industryGroup>
+        <issuerSize>
+            <revenueRange>Decline to Disclose</revenueRange>
+        </issuerSize>
+        <federalExemptionsExclusions>
+            <item>06b</item>
+            <item>3C</item>
+            <item>3C.1</item>
+            <item>3C.7</item>
+        </federalExemptionsExclusions>
+        <typeOfFiling>
+            <newOrAmendment>
+                <isAmendment>false</isAmendment>
+                <previousAccessionNumber/>
+            </newOrAmendment>
+            <dateOfFirstSale>
+                <value>2026-09-18</value>
+            </dateOfFirstSale>
+        </typeOfFiling>
+        <durationOfOffering>
+            <moreThanOneYear>false</moreThanOneYear>
+        </durationOfOffering>
+        <typesOfSecuritiesOffered>
+            <isPooledInvestmentFundType>true</isPooledInvestmentFundType>
+        </typesOfSecuritiesOffered>
+        <businessCombinationTransaction>
+            <isBusinessCombinationTransaction>false</isBusinessCombinationTransaction>
+            <clarificationOfResponse></clarificationOfResponse>
+        </businessCombinationTransaction>
+        <minimumInvestmentAccepted>1000</minimumInvestmentAccepted>
+        <salesCompensationList></salesCompensationList>
+        <offeringSalesAmounts>
+            <totalOfferingAmount>19954675</totalOfferingAmount>
+            <totalAmountSold>19954675</totalAmountSold>
+            <totalRemaining>0</totalRemaining>
+            <clarificationOfResponse><![CDATA[Series C1 & C2 together; <b>not markup</b> &amp; kept as written]]></clarificationOfResponse>
+        </offeringSalesAmounts>
+        <investors>
+            <hasNonAccreditedInvestors>false</hasNonAccreditedInvestors>
+            <totalNumberAlreadyInvested>312</totalNumberAlreadyInvested>
+        </investors>
+        <salesCommissionsFindersFees>
+            <salesCommissions>
+                <dollarAmount>0</dollarAmount>
+            </salesCommissions>
+            <findersFees>
+                <dollarAmount>0</dollarAmount>
+            </findersFees>
+            <clarificationOfResponse></clarificationOfResponse>
+        </salesCommissionsFindersFees>
+        <useOfProceeds>
+            <grossProceedsUsed>
+                <dollarAmount>8000</dollarAmount>
+                <isEstimate>true</isEstimate>
+            </grossProceedsUsed>
+            <clarificationOfResponse>This amount represents the dollar value of a one-time fee paid to the fund administrator and/or its affiliates to cover administrative expenses for the life of the fund.</clarificationOfResponse>
+        </useOfProceeds>
+        <signatureBlock>
+            <authorizedRepresentative>false</authorizedRepresentative>
+            <signature>
+                <issuerName>Friends of Erebor (C1), a series of Roll Up Vehicles, LP</issuerName>
+                <signatureName>Jane Placeholderperson</signatureName>
+                <nameOfSigner>Jane Placeholderperson</nameOfSigner>
+                <signatureTitle>Authorized Person of the Agent of Issuers' GP</signatureTitle>
+                <signatureDate>2026-09-28</signatureDate>
+            </signature>
+            <signature>
+                <issuerName>Friends of Erebor (C2), a series of Roll Up Vehicles, LP</issuerName>
+                <signatureName>Jane Placeholderperson</signatureName>
+                <nameOfSigner>Jane Placeholderperson</nameOfSigner>
+                <signatureTitle>Authorized Person of the Agent of Issuers' GP</signatureTitle>
+                <signatureDate>2026-09-28</signatureDate>
+            </signature>
+        </signatureBlock>
+    </offeringData>
+</edgarSubmission>

@@ -1,0 +1,17 @@
+Description:           Master Index of EDGAR Dissemination Feed by Form Type
+Last Data Received:    December 9, 2026
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+
+
+
+
+Form Type   Company Name                                                  CIK         Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+1-A              EXAMPLE OFFERING CO, LLC                                      944130      2026-12-08  edgar/data/944130/0000944130-26-000040.txt         
+D                Example Ventures Fund VII, L.P.                               9999910     2026-12-07  edgar/data/9999910/0009999910-26-000001.txt         
+D                Example Ventures Fund VII QP, L.P.                            9999911     2026-12-07  edgar/data/9999911/0009999910-26-000001.txt         
+D                Fund  With  Spaces 3                                          9999912     2026-12-09  edgar/data/9999912/0009999912-26-000001.txt         
+D                Older Example Fund, L.P.                                      9999913     2026-12-04  edgar/data/9999913/0009999913-26-000001.txt         
+D/A              Example Ventures Fund VI-A, L.P.                              9999901     2026-12-08  edgar/data/9999901/0009999901-26-000004.txt         
+DEF 14A          Some Listed Co                                                12345       2026-12-09  edgar/data/12345/0000012345-26-000010.txt         
